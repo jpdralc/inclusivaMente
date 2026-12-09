@@ -164,6 +164,32 @@ Para executar a suíte de testes (`packages/shared` e `apps/api`):
 npm run test
 ```
 
+#### Passo a passo para rodar os testes unitários individuais da equipe (Lista de Avaliação 3)
+
+Os testes unitários foram implementados com a ferramenta nativa **`node:test`** e **`node:assert/strict`** (executados com `tsx` no frontend e `node --test` nos workspaces compilados), sem necessidade de banco de dados ou `.env`.
+
+1. **Preparação inicial (executar na raiz do projeto):**
+
+```bash
+npm install
+npm --workspace=packages/shared run build
+npm --workspace=apps/api run build
+```
+
+2. **Executar os 10 testes unitários de cada membro individualmente:**
+
+| Membro | Matrícula | Módulo Testado | Arquivo de Teste | Comando para Executar |
+| :--- | :--- | :--- | :--- | :--- |
+| Ana Vitória Pinheiro Gomes | 571392 | Traçado de Números (`numberTracePaths`) | `apps/web/src/lib/numberTracePaths.ana.test.ts` | `npx tsx --test apps/web/src/lib/numberTracePaths.ana.test.ts` |
+| Débora Monte Loiola | 566813 | Associação de Números (`module1Levels`) | `apps/web/src/lib/module1Levels.debora.test.ts` | `npx tsx --test apps/web/src/lib/module1Levels.debora.test.ts` |
+| Diana Maria Melo Matos | 569948 | Contagem de Sapos (`saposLevels`) | `apps/web/src/lib/saposLevels.diana.test.ts` | `npx tsx --test apps/web/src/lib/saposLevels.diana.test.ts` |
+| João Pedro Alcântara Barbosa | 571390 | Plano de Módulo e Reordenação (`modulePlan`) | `apps/web/src/lib/modulePlan.joao_pedro.test.ts` | `npx tsx --test apps/web/src/lib/modulePlan.joao_pedro.test.ts` |
+| João Victor Barros Leitão de Carvalho Britto | 564820 | Sessão Local e Fila Offline (`session` e `progressSync`) | `apps/web/src/lib/session.joao_victor.test.ts` | `npx tsx --test apps/web/src/lib/session.joao_victor.test.ts` |
+| Joel Anderson Rodrigues | 571518 | Schemas Zod e Catálogo (`packages/shared`) | `packages/shared/src/shared.joel.test.ts` | `node --test packages/shared/dist/shared.joel.test.js` |
+| Ricardo Coimbra Bacelar Filho | 567402 | Segurança e Sessões (`apps/api/src/lib/security`) | `apps/api/src/lib/security.ricardo.test.ts` | `node --test apps/api/dist/lib/security.ricardo.test.js` |
+
+3. **Resultado esperado:** cada comando executa **10 testes unitários** independentes e exibe `tests 10 / pass 10 / fail 0` no terminal.
+
 Para pré-visualizar o build estático do frontend localmente (também funciona 100% em modo `LocalStorage` sem `.env`):
 
 ```bash
